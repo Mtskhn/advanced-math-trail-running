@@ -6,6 +6,7 @@ if the CSV stores numeric times in those units. HH:MM:SS is parsed directly.
 If no CSV is present, the original public source is downloaded.
 """
 import argparse
+import csv
 import hashlib
 import json
 import re
@@ -48,7 +49,15 @@ def finish_hours(series, unit):
 
 
 def load_data(path, time_unit, distance_unit):
-    raw = pd.read_csv(path, low_memory=False)
+    if path.suffix.lower() == ".xlsx":
+        raw = pd.read_excel(path)
+        if raw.shape[1] == 1:
+            rows = list(csv.reader([str(raw.columns[0]), *raw.iloc[:, 0].astype(str)]))
+            if any(len(r) != len(rows[0]) for r in rows):
+                raise ValueError("Malformed CSV rows in Excel import")
+            raw = pd.DataFrame(rows[1:], columns=rows[0])
+    else:
+        raw = pd.read_csv(path, low_memory=False)
     frame = pd.DataFrame({
         "race": column(raw, "Race UID", "race_id", "raceuid"),
         "year": pd.to_numeric(column(raw, "year"), errors="coerce"),
