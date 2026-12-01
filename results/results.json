@@ -1,0 +1,51 @@
+{
+  "source_file": "utmb_sheet.xlsx",
+  "source_sha256": "f2fedfec51074d29eb4923569a8e041005f7eb71c89d90edfb7bcd77a7d96618",
+  "cleaning": {
+    "raw_rows": 38460,
+    "complete_rows": 38460,
+    "valid_rows": 36707,
+    "distance_scope_rows": 35779,
+    "exact_duplicate_rows_removed": 0,
+    "conflicting_rows_removed": 0,
+    "retained_rows": 35779,
+    "unique_races": 14321,
+    "first_year": 2014,
+    "last_year": 2024,
+    "median_minutes_per_km": 9.549050279329611
+  },
+  "train_rows": 28601,
+  "test_rows": 7178,
+  "train_races": 11456,
+  "test_races": 2865,
+  "selected_c_m_per_km": 100,
+  "coefficient_on_grid_boundary": false,
+  "cv_mae_standard_hours": 1.40919032659204,
+  "cv_mae_best_hours": 1.40919032659204,
+  "models": {
+    "distance_only": {
+      "intercept_hours": -1.3895381293665385,
+      "slope_hours_per_km": 0.19931853187334903,
+      "training_pearson_r": 0.9383827919819774,
+      "mae_hours": 1.7760244676429742,
+      "rmse_hours": 2.7288478767515993,
+      "r2": 0.8686232955821886
+    },
+    "standard_effort": {
+      "intercept_hours": -1.8484110854073466,
+      "slope_hours_per_km": 0.14585575688676697,
+      "training_pearson_r": 0.9615285300169367,
+      "mae_hours": 1.4256626306754934,
+      "rmse_hours": 2.1804445106649224,
+      "r2": 0.9161216672796213
+    },
+    "calibrated_effort": {
+      "intercept_hours": -1.8484110854073466,
+      "slope_hours_per_km": 0.14585575688676697,
+      "training_pearson_r": 0.9615285300169367,
+      "mae_hours": 1.4256626306754934,
+      "rmse_hours": 2.1804445106649224,
+      "r2": 0.9161216672796213
+    }
+  }
+}
