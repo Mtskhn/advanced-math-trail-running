@@ -59,7 +59,7 @@ def load_data(path, time_unit, distance_unit):
     else:
         raw = pd.read_csv(path, low_memory=False)
     frame = pd.DataFrame({
-        "race": column(raw, "Race UID", "race_id", "raceuid"),
+        "race": pd.to_numeric(column(raw, "Race UID", "race_id", "raceuid"), errors="coerce"),
         "year": pd.to_numeric(column(raw, "year"), errors="coerce"),
         "distance": pd.to_numeric(column(raw, "Distance", "distance_km"), errors="coerce"),
         "gain": pd.to_numeric(column(raw, "Elevation Gain", "elevation_gain_m", "elevation", "elevationgain"), errors="coerce"),
@@ -87,6 +87,7 @@ def load_data(path, time_unit, distance_unit):
     frame = frame.loc[frame["distance"].between(10, 200)].copy()
     in_scope = len(frame)
     frame = frame.drop_duplicates()
+    duplicates = in_scope - len(frame)
     # Do not silently choose one of two conflicting records for the same edition.
     conflict = frame.duplicated(["race", "year"], keep=False)
     conflicting = int(conflict.sum())
@@ -98,7 +99,9 @@ def load_data(path, time_unit, distance_unit):
     if not 3 <= pace.median() <= 60:
         raise ValueError("Implausible median minutes/km; verify distance and time units.")
     audit = dict(raw_rows=before, complete_rows=complete, valid_rows=valid_count,
-                 distance_scope_rows=in_scope, conflicting_rows=conflicting,
+                 distance_scope_rows=in_scope, exact_duplicate_rows_removed=duplicates,
+                 conflicting_rows=conflicting, first_year=int(frame["year"].min()),
+                 last_year=int(frame["year"].max()),
                  retained_rows=len(frame), unique_races=int(frame["race"].nunique()),
                  median_minutes_per_km=float(pace.median()),
                  columns=list(raw.columns))
