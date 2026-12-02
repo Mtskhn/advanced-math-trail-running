@@ -7,12 +7,29 @@
     "valid_rows": 36707,
     "distance_scope_rows": 35779,
     "exact_duplicate_rows_removed": 0,
-    "conflicting_rows_removed": 0,
     "retained_rows": 35779,
     "unique_races": 14321,
     "first_year": 2014,
     "last_year": 2024,
-    "median_minutes_per_km": 9.549050279329611
+    "median_minutes_per_km": 9.549050279329611,
+    "conflicting_rows": 0,
+    "columns": [
+      "Race UID",
+      "year",
+      "Race Title",
+      "N Participants",
+      "Race Category",
+      "Distance",
+      "Elevation Gain",
+      "Mean Finish Time",
+      "Winning Time",
+      "Last Time",
+      "N DNF",
+      "N Women",
+      "N Countries"
+    ],
+    "time_unit": "hours",
+    "distance_unit": "km"
   },
   "train_rows": 28601,
   "test_rows": 7178,
@@ -47,5 +64,7 @@
       "rmse_hours": 2.1804445106649224,
       "r2": 0.9161216672796213
     }
-  }
+  },
+  "source": "https://www.maartenpoirot.com/utmb_sheet.csv",
+  "csv_sha256": "b1a3e2b8a9a44165e29fc5b42f6c201dc5663207e6e7d1ac7e5916bb91e1e432"
 }

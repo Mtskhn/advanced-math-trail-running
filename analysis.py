@@ -187,36 +187,8 @@ def run(frame, audit, output, digest):
     pd.DataFrame({"c_metres_per_km": grid, "cv_mae_hours": cv_mae}).to_csv(
         output / "coefficient_search.csv", index=False)
 
-    # Each point is a race edition; the target is average finisher time.
-    fig, axes = plt.subplots(1, 2, figsize=(10, 4.7), sharex=True, sharey=True)
-    limit = max(float(y[test].max()), *(float(predictions[k].max()) for k in
-                ("distance_only", "standard_effort")))
-    lower = min(0, *(float(predictions[k].min()) for k in
-                ("distance_only", "standard_effort")))
-    for ax, key, label in zip(axes, ("distance_only", "standard_effort"),
-                              ("Distance only", "Standard kilometre-effort")):
-        ax.scatter(y[test], predictions[key], s=9, alpha=0.18, rasterized=True)
-        ax.plot([lower, limit], [lower, limit], "--", linewidth=1)
-        ax.set_title(f"{label}\nMAE = {metrics[key]['mae_hours']:.2f} h")
-        ax.set_xlabel("Observed mean finish time (h)")
-        ax.grid(alpha=0.2)
-    axes[0].set_ylabel("Predicted mean finish time (h)")
-    fig.suptitle("Analysis 1 | Predictions on unseen race groups")
-    fig.tight_layout()
-    save_figure(fig, figures, "01_model_comparison")
-
-    fig, ax = plt.subplots(figsize=(8, 4.8))
-    ax.plot(grid, cv_mae, linewidth=2)
-    ax.axvline(100, linestyle="--", label="Standard: 100 m/km")
-    ax.axvline(best, linestyle=":", label=f"Selected: {best:g} m/km")
-    ax.scatter([best], [min(cv_mae)], zorder=3)
-    ax.set(xlabel="Elevation coefficient c (m of climb per extra km)",
-           ylabel="Grouped cross-validation MAE (h)",
-           title="Analysis 2 | Calibrating the elevation coefficient")
-    ax.grid(alpha=0.2)
-    ax.legend()
-    fig.tight_layout()
-    save_figure(fig, figures, "02_coefficient_calibration")
+    from plot_results import make_figures
+    make_figures(output)
     print(json.dumps(report, indent=2))
 
 
